@@ -27,7 +27,7 @@ be switched from Venus OS, see [Night mode switch](#night-mode-switch-blue-smart
 SmartSolar, battery from the SmartShunt, and DC loads computed with the IP22
 charger's output.*
 
-**Status:** version 0.3.0, tested in one installation: a Raspberry Pi 4 with
+**Status:** version 0.3.1, tested in one installation: a Raspberry Pi 4 with
 Venus OS v3.86 (large), a SmartShunt, a SmartSolar MPPT and a Blue Smart IP22
 charger. Technical background: [docs/design.md](docs/design.md).
 
@@ -71,14 +71,14 @@ GX devices with Bluetooth. Root access via SSH is needed to install it.
 
 ## Install
 
-Download `venus-os-victron-ble-0.3.0.tar.gz` from the
+Download `venus-os-victron-ble-0.3.1.tar.gz` from the
 [latest release](https://github.com/MiSaren/venus-os-victron-ble/releases/latest),
 copy it to the Venus device and run the installer:
 
 ```sh
-scp venus-os-victron-ble-0.3.0.tar.gz root@venus.local:/tmp/
+scp venus-os-victron-ble-0.3.1.tar.gz root@venus.local:/tmp/
 ssh root@venus.local
-cd /tmp && tar -xzf venus-os-victron-ble-0.3.0.tar.gz && victron-ble/install.sh
+cd /tmp && tar -xzf venus-os-victron-ble-0.3.1.tar.gz && victron-ble/install.sh
 ```
 
 The installer copies everything to `/data/victron-ble`, adds the boot hook
@@ -109,7 +109,7 @@ To build the package yourself from a clone of this repository, run
 `victron-ble` without arguments shows what the service hears and publishes:
 
 ```
-dbus-victron-ble 0.3.0, up 5 s, Bluetooth: hci0, advertisements: 95 (Victron 95)
+dbus-victron-ble 0.3.1, up 5 s, Bluetooth: hci0, advertisements: 95 (Victron 95)
 
 ADDRESS            PRODUCT                            TYPE              RSSI  HEARD  KEY  STATE
 C0:FF:EE:00:00:01  SmartShunt 500A/50mV               battery monitor    -60     0s  yes  ok
