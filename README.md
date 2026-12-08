@@ -318,7 +318,9 @@ docs/design.md          design notes (docs/img: screenshots)
 
 - Unit tests (on a development machine; Venus OS' Python has no `unittest`):
   `python3 -m unittest discover -s tests`. They include real advertisements
-  of a SmartShunt, a BlueSolar MPPT and a Blue Smart IP22 with their keys.
+  of a SmartShunt, a BlueSolar MPPT and a Blue Smart IP22 with their keys,
+  taken from the public test suite of
+  [keshavdv/victron-ble](https://github.com/keshavdv/victron-ble).
 - `tests/integration_test.py` runs the service on a private D-Bus with
   synthetic, encrypted advertisements (`--replay`) and checks the published
   services, names, instances, keys added at runtime, the yield counter,
