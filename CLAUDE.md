@@ -1,18 +1,20 @@
 # CLAUDE.md
 
-Julkinen: SmartShunt/SmartSolar/laturi BLE:n yli ilman VE.Direct-kaapeleita.
+dbus-victron-ble: reads Victron SmartShunt, SmartSolar and Blue Smart charger data from their
+Bluetooth Instant Readout advertisements on Venus OS and publishes them on D-Bus, without
+VE.Direct cables. Details, layout and design: README.md and docs/design.md.
 
-Tarkempi kuvaus: README.md. Koko järjestelmän yleiskuva ja aloitusohje: ONBOARDING.md
-(repossa venus-os-home-server).
-
-## Säännöt (koko venus-os-projekti)
-- Vastaa suomeksi, koodi, kommentit ja README englanniksi.
-- Ei commitointia, pushausta, tägiä tai releasea ilman käyttäjän lupaa. Työ omassa haarassa
-  ja pull request; main-haaraan ei pushata suoraan.
-- Ei oikeaa sijaintia reposeihin. Testeissä ja esimerkeissä käytetään keksittyä 59.8752 N 24.6375 E.
-  Tarkista ennen pushausta: grep koordinaateille.
-- Ei salaisuuksia reposeihin (tokenit, salasanat, VRM-/Telegram-avaimet, BLE-avaimet, IP:t).
-  Ne ovat salasanamanagerissa.
-- Venus OS:n juuri on vain luku. Asennukset ovat /data/-alla ja säilyvät firmware-päivityksissä.
-- Pi:lle (veneen laite) ei deployata eikä ajeta mitään ilman Mikon lupaa. Kehitys ja testit paikallisesti.
-- Dokumentaatio kuvaa nykytilan: ei vanhoja vaihtoehtoja tai korvattuja laitteita.
+## Working here
+- Code, comments and documentation in English. Code style: black and flake8, line length 110.
+- Unit tests run on a development machine: `python3 -m unittest discover -s tests`.
+  `tests/integration_test.py` runs the service on a private D-Bus with synthetic advertisements.
+- The version is in `victronble/__init__.py`; `tools/dist.sh` builds the release tarball.
+- No commit, push, tag or release without the maintainer's OK. Work in a branch and open a pull
+  request; nothing is pushed to `main` directly.
+- No secrets of a real installation in the repository: device keys and PINs, tokens, passwords,
+  IP addresses. New test data comes from `tests/advgen.py` or made-up values.
+- Venus OS's root filesystem is read-only: the service lives under `/data/` and survives firmware
+  updates.
+- Nothing is installed or run on a live GX device without its owner's OK; develop and test
+  locally.
+- Documentation describes the current state, not old alternatives.
