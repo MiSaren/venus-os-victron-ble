@@ -4,7 +4,7 @@ Read **SmartShunt**, **SmartSolar** and **Blue Smart charger** data over Bluetoo
 on Venus OS, without VE.Direct cables.
 
 Victron's Bluetooth products broadcast their main readings in encrypted
-*Instant Readout* advertisements. Venus OS (v3.85) decodes these only for the
+*Instant Readout* advertisements. Venus OS (v3.86) decodes these only for the
 Lynx Smart BMS NG and the SolarSense. This adds a small service,
 `dbus-victron-ble`, that decodes three more record types and publishes them
 as regular Venus OS devices:
@@ -28,7 +28,7 @@ SmartSolar, battery from the SmartShunt, and DC loads computed with the IP22
 charger's output.*
 
 **Status:** version 0.3.0, tested in one installation: a Raspberry Pi 4 with
-Venus OS v3.85 (large), a SmartShunt, a SmartSolar MPPT and a Blue Smart IP22
+Venus OS v3.86 (large), a SmartShunt, a SmartSolar MPPT and a Blue Smart IP22
 charger. Technical background: [docs/design.md](docs/design.md).
 
 ## How it works
