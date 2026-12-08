@@ -358,6 +358,11 @@ docs/design.md          design notes (docs/img: screenshots)
 
 MIT license, see [LICENSE](LICENSE).
 
+**AI-generated code:** the code and documentation were written with an AI
+assistant (Claude, see the *Co-Authored-By* lines of the commits). The author
+designed it, reviewed it and tests it in daily use on the installation named
+above.
+
 This is an independent community project. It is not made, endorsed or
 supported by Victron Energy. Victron, Venus OS, SmartShunt, SmartSolar and Blue
 Smart are names of Victron Energy products. Use it at your own risk.
