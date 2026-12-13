@@ -27,9 +27,11 @@ be switched from Venus OS, see [Night mode switch](#night-mode-switch-blue-smart
 SmartSolar, battery from the SmartShunt, and DC loads computed with the IP22
 charger's output.*
 
-**Status:** version 0.3.1, tested in one installation: a Raspberry Pi 4 with
+**Status:** version 0.3.1, tested by the author on a Raspberry Pi 4 with
 Venus OS v3.86 (large), a SmartShunt, a SmartSolar MPPT and a Blue Smart IP22
-charger. Technical background: [docs/design.md](docs/design.md).
+charger. A user reports it working on a Cerbo GX with a USB Bluetooth adapter,
+a solar charger and a Blue Smart IP22. Technical background:
+[docs/design.md](docs/design.md).
 
 ## How it works
 
@@ -66,8 +68,9 @@ charger. Technical background: [docs/design.md](docs/design.md).
   updates do not remove it.
 
 It needs only what every Venus OS image has: Python 3 with dbus-python and
-PyGObject, OpenSSL's libcrypto and Bluetooth. It should therefore also run on
-GX devices with Bluetooth. Root access via SSH is needed to install it.
+PyGObject, OpenSSL's libcrypto and Bluetooth. It therefore also runs on GX
+devices with Bluetooth (reported on a Cerbo GX). Root access via SSH is needed
+to install it.
 
 ## Install
 
