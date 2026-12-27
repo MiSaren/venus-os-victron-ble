@@ -133,6 +133,10 @@ class Decoder:
     def decode(self, payload):
         raise NotImplementedError
 
+    def plausible(self, values):
+        """False for a corrupted record: the key check covers only one byte."""
+        return True
+
 
 class BatteryMonitor(Decoder):
     """SmartShunt, BMV-712 Smart... -> com.victronenergy.battery"""
@@ -251,6 +255,17 @@ class SolarCharger(Decoder):
             "/Yield/Power": f.u(96, 16, na=0xFFFF),  # 1 W
             "/Load/I": _scaled(f.u(112, 9, na=0x1FF), 10, 1),
         }
+
+    # Above any MPPT with this record: 48 V battery, 200 A
+    LIMITS = {
+        "/Dc/0/Voltage": (0, 80),
+        "/Dc/0/Current": (-50, 250),
+        "/Yield/Power": (0, 15000),
+        "/History/Daily/0/Yield": (0, 200),
+    }
+
+    def plausible(self, values):
+        return all(values[p] is None or lo <= values[p] <= hi for p, (lo, hi) in self.LIMITS.items())
 
 
 class AcCharger(Decoder):

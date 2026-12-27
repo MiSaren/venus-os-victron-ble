@@ -196,6 +196,9 @@ for a wired IP22.
 Not in the advertisements, so not available: PV voltage, history beyond
 today, firmware version, serial number, relay state and settings.
 
+Solar charger records with impossible values (corrupted packets) are ignored
+and logged.
+
 ## Night mode switch (Blue Smart chargers)
 
 Optionally, `dbus-victron-ble` switches the **night mode** of a Blue Smart

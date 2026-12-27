@@ -248,5 +248,14 @@ class AdvertisementTest(unittest.TestCase):
         self.assertIsNone(aes.parse_key(None))
 
 
+class SolarPlausibility(unittest.TestCase):
+    def test_corrupted_record(self):
+        decoder = records.SolarCharger()
+        good = decoder.decode(bytes.fromhex("050044057f00d400b200ffff"))
+        self.assertTrue(decoder.plausible(good))
+        for path, value in (("/Dc/0/Voltage", 285.51), ("/Dc/0/Current", 926.2), ("/Yield/Power", 54104)):
+            self.assertFalse(decoder.plausible(dict(good, **{path: value})))
+
+
 if __name__ == "__main__":
     unittest.main()
