@@ -408,6 +408,9 @@ class Manager:
             return
 
         values = decoder.decode(aes.ctr(key, nonce, payload))
+        if not decoder.plausible(values):
+            log.warning("%s: ignoring a corrupted record: %s", address, values)
+            return
         if dev.silent_off:
             dev.silent_off = False
             log.info("%s: heard again", address)
