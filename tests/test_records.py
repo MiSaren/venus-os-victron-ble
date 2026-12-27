@@ -253,6 +253,7 @@ class SolarPlausibility(unittest.TestCase):
         decoder = records.SolarCharger()
         good = decoder.decode(bytes.fromhex("050044057f00d400b200ffff"))
         self.assertTrue(decoder.plausible(good))
+        self.assertIsNone(good["/Pv/V"])
         for path, value in (("/Dc/0/Voltage", 285.51), ("/Dc/0/Current", 926.2), ("/Yield/Power", 54104)):
             self.assertFalse(decoder.plausible(dict(good, **{path: value})))
 

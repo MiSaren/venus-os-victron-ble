@@ -196,6 +196,17 @@ for a wired IP22.
 Not in the advertisements, so not available: PV voltage, history beyond
 today, firmware version, serial number, relay state and settings.
 
+**Volts and amps on the VRM dashboard:** VRM's PV Charger tile only shows them
+when `/Pv/V` is present, so a charger read over Bluetooth shows dashes. To show
+the **battery** voltage there instead:
+
+```sh
+touch /data/victron-ble/pv-voltage-from-battery
+```
+
+VRM then labels and stores it as PV voltage and calculates the amps from it.
+Delete the file to go back to dashes.
+
 Solar charger records with impossible values (corrupted packets) are ignored
 and logged.
 

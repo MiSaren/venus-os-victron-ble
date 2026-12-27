@@ -21,10 +21,18 @@ Every decoder returns a dict of D-Bus path -> value for the matching Venus OS
 service type; None means "not available" (an invalid D-Bus value).
 """
 
+import os
+
 HEADER_BITS = 32
 
 # Record types (byte 4)
 SOLAR_CHARGER = 0x01
+
+# Opt-in: VRM only shows volts and amps of a solar charger from /Pv/V, which is
+# not broadcast. While this file exists, /Pv/V carries the BATTERY voltage.
+PV_FROM_BATTERY_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "pv-voltage-from-battery"
+)
 BATTERY_MONITOR = 0x02
 INVERTER = 0x03
 DCDC_CONVERTER = 0x04
@@ -238,6 +246,7 @@ class SolarCharger(Decoder):
         "/Yield/Power": "%.0fW",
         "/History/Daily/0/Yield": "%.2fkWh",
         "/Load/I": "%.1fA",
+        "/Pv/V": "%.2fV",
         # Total yield for VRM's energy counters; not in the record, the
         # manager derives it from the daily yield (see YieldCounter)
         "/Yield/User": "%.2fkWh",
@@ -245,10 +254,12 @@ class SolarCharger(Decoder):
 
     def decode(self, payload):
         f = Fields(payload)
+        voltage = _scaled(f.s(48, 16, na=0x7FFF), 100, 2)
         return {
             "/State": f.u(32, 8, na=0xFF),  # VE_REG_DEVICE_STATE
             "/ErrorCode": f.u(40, 8, na=0xFF),  # VE_REG_CHR_ERROR_CODE
-            "/Dc/0/Voltage": _scaled(f.s(48, 16, na=0x7FFF), 100, 2),
+            "/Dc/0/Voltage": voltage,
+            "/Pv/V": voltage if os.path.exists(PV_FROM_BATTERY_FILE) else None,
             # 0.1 A, negative when a load on the load output draws from the battery
             "/Dc/0/Current": _scaled(f.s(64, 16, na=0x7FFF), 10, 1),
             "/History/Daily/0/Yield": _scaled(f.u(80, 16, na=0xFFFF), 100, 2),  # 0.01 kWh
